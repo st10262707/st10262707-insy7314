@@ -11,7 +11,7 @@ export default function Home() {
           <div className="flex lg:flex-1">
             <Link href="/" className="-m-1.5 p-1.5 flex items-center gap-2">
               <Mountain className="h-6 w-6 text-primary" />
-              <span className="font-bold"> Acme Corp</span>
+              <span className="font-bold">Acme Payments</span>
             </Link>
           </div>
           <div className="flex flex-1 justify-end">
@@ -38,18 +38,18 @@ export default function Home() {
           <div className="container mx-auto px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl">
-                Your Secure Customer Portal
+                Seamless International Payments
               </h1>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                Access your account, manage your services, and get support all in one place.
+                Manage your global finances with ease. Secure, fast, and reliable transactions across borders.
               </p>
             </div>
             <div className="mt-16 flow-root sm:mt-24">
               <div className="-m-2 rounded-xl bg-muted/20 p-2 ring-1 ring-inset ring-border/10 lg:-m-4 lg:rounded-2xl lg:p-4">
                 <Image
-                  src="https://picsum.photos/seed/1/1200/800"
+                  src="https://picsum.photos/seed/finance-dashboard/1200/800"
                   alt="App screenshot"
-                  data-ai-hint="dashboard application"
+                  data-ai-hint="finance dashboard"
                   width={2432}
                   height={1442}
                   className="rounded-md shadow-2xl ring-1 ring-border/10"

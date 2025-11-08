@@ -41,12 +41,12 @@ export default function LoginPage() {
                  <div className="flex flex-col items-center">
                     <Link href="/" className="flex items-center gap-2 mb-4">
                         <Mountain className="h-8 w-8 text-primary" />
-                        <span className="text-2xl font-bold">Acme Corp</span>
+                        <span className="text-2xl font-bold">Acme Payments</span>
                     </Link>
                 </div>
                 <Card className="shadow-lg">
                     <CardHeader className="text-center">
-                        <CardTitle>Customer Portal Login</CardTitle>
+                        <CardTitle>Payments Portal Login</CardTitle>
                         <CardDescription>Enter your credentials to access your account.</CardDescription>
                     </CardHeader>
                     <CardContent>

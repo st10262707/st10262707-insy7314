@@ -14,7 +14,7 @@ import {
   SidebarContent,
   SidebarFooter,
 } from "@/components/ui/sidebar";
-import { Mountain, LayoutDashboard, UserCircle, Settings, LogOut, BarChart3 } from "lucide-react";
+import { Mountain, LayoutDashboard, Settings, LogOut, ArrowUpRight, ArrowDownLeft, MoreHorizontal } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -24,29 +24,56 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart";
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-
-const chartData = [
-  { month: "January", desktop: 186 },
-  { month: "February", desktop: 305 },
-  { month: "March", desktop: 237 },
-  { month: "April", desktop: 73 },
-  { month: "May", desktop: 209 },
-  { month: "June", desktop: 214 },
-];
-
-const chartConfig = {
-  desktop: {
-    label: "Desktop",
-    color: "hsl(var(--primary))",
+const transactions = [
+  {
+    id: "txn_001",
+    date: "2024-07-15",
+    description: "Stripe Payout",
+    amount: 1250.75,
+    currency: "USD",
+    type: "incoming",
+    status: "Completed"
   },
-};
+  {
+    id: "txn_002",
+    date: "2024-07-14",
+    description: "Transfer to Wise",
+    amount: -500.00,
+    currency: "USD",
+    type: "outgoing",
+    status: "Completed"
+  },
+  {
+    id: "txn_003",
+    date: "2024-07-13",
+    description: "Payment from Acme Ltd.",
+    amount: 3450.00,
+    currency: "EUR",
+    type: "incoming",
+    status: "Completed"
+  },
+  {
+    id: "txn_004",
+    date: "2024-07-12",
+    description: "Office Supplies",
+    amount: -75.50,
+    currency: "USD",
+    type: "outgoing",
+    status: "Pending"
+  },
+  {
+    id: "txn_005",
+    date: "2024-07-11",
+    description: "Shopify Sales",
+    amount: 2100.25,
+    currency: "CAD",
+    type: "incoming",
+    status: "Completed"
+  }
+];
 
 
 export default function PortalPage() {
@@ -57,7 +84,7 @@ export default function PortalPage() {
           <SidebarHeader>
              <div className="flex items-center gap-2">
                 <Mountain className="h-6 w-6 text-primary" />
-                <span className="font-bold text-lg">Acme Corp</span>
+                <span className="font-bold text-lg">Acme Payments</span>
             </div>
           </SidebarHeader>
           <SidebarContent>
@@ -70,8 +97,14 @@ export default function PortalPage() {
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton>
-                  <BarChart3 />
-                  Analytics
+                  <ArrowUpRight />
+                  Send Money
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <ArrowDownLeft />
+                  Request Money
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
@@ -118,53 +151,94 @@ export default function PortalPage() {
                   </DropdownMenuContent>
                 </DropdownMenu>
             </header>
-            <main className="p-4 sm:p-6 grid gap-6 grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
-              <Card className="xl:col-span-2">
-                <CardHeader>
-                  <CardTitle>Recent Activity</CardTitle>
-                  <CardDescription>
-                    Here's a look at your recent activity.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ChartContainer config={chartConfig} className="w-full h-[300px]">
-                    <BarChart accessibilityLayer data={chartData}>
-                      <CartesianGrid vertical={false} />
-                      <XAxis
-                        dataKey="month"
-                        tickLine={false}
-                        tickMargin={10}
-                        axisLine={false}
-                      />
-                      <ChartTooltip
-                        cursor={false}
-                        content={<ChartTooltipContent />}
-                      />
-                      <Bar dataKey="desktop" fill="var(--color-desktop)" radius={8} />
-                    </BarChart>
-                  </ChartContainer>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle>Account Details</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    <div>
-                        <h3 className="font-semibold">User ID</h3>
-                        <p className="text-muted-foreground">usr_123456789</p>
-                    </div>
-                     <div>
-                        <h3 className="font-semibold">Plan</h3>
-                        <p className="text-muted-foreground">Pro Plan</p>
-                    </div>
-                     <div>
-                        <h3 className="font-semibold">Next Billing Date</h3>
-                        <p className="text-muted-foreground">July 30, 2024</p>
-                    </div>
-                    <Button className="w-full">Manage Subscription</Button>
-                </CardContent>
-              </Card>
+            <main className="p-4 sm:p-6 grid gap-6">
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    <Card>
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">USD Balance</CardTitle>
+                            <span className="text-sm font-medium">🇺🇸</span>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">$12,450.62</div>
+                            <p className="text-xs text-muted-foreground">+2.1% from last month</p>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">EUR Balance</CardTitle>
+                            <span className="text-sm font-medium">🇪🇺</span>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">€8,120.99</div>
+                            <p className="text-xs text-muted-foreground">+5.7% from last month</p>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">CAD Balance</CardTitle>
+                             <span className="text-sm font-medium">🇨🇦</span>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">$4,500.00</div>
+                            <p className="text-xs text-muted-foreground">-0.5% from last month</p>
+                        </CardContent>
+                    </Card>
+                </div>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Transaction History</CardTitle>
+                        <CardDescription>A list of your recent transactions.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead className="hidden sm:table-cell">Type</TableHead>
+                                    <TableHead>Description</TableHead>
+                                    <TableHead>Date</TableHead>
+                                    <TableHead className="text-right">Amount</TableHead>
+                                    <TableHead className="hidden sm:table-cell">Status</TableHead>
+                                     <TableHead className="text-right">Actions</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {transactions.map((txn) => (
+                                <TableRow key={txn.id}>
+                                    <TableCell className="hidden sm:table-cell">
+                                        {txn.type === 'incoming' ? 
+                                            <ArrowDownLeft className="h-5 w-5 text-green-500" /> : 
+                                            <ArrowUpRight className="h-5 w-5 text-red-500" />
+                                        }
+                                    </TableCell>
+                                    <TableCell>
+                                        <div className="font-medium">{txn.description}</div>
+                                    </TableCell>
+                                    <TableCell className="text-muted-foreground">{txn.date}</TableCell>
+                                    <TableCell className={`text-right font-semibold ${txn.type === 'incoming' ? 'text-green-600' : 'text-foreground'}`}>
+                                        {txn.amount.toLocaleString('en-US', { style: 'currency', currency: txn.currency })}
+                                    </TableCell>
+                                    <TableCell className="hidden sm:table-cell">
+                                        <Badge variant={txn.status === 'Completed' ? 'default' : 'secondary'} className={txn.status === 'Completed' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}>{txn.status}</Badge>
+                                    </TableCell>
+                                    <TableCell className="text-right">
+                                         <DropdownMenu>
+                                            <DropdownMenuTrigger asChild>
+                                                <Button size="icon" variant="ghost">
+                                                    <MoreHorizontal className="h-4 w-4" />
+                                                </Button>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent align="end">
+                                                <DropdownMenuItem>View Details</DropdownMenuItem>
+                                                <DropdownMenuItem>Download Receipt</DropdownMenuItem>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                    </TableCell>
+                                </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
             </main>
         </SidebarInset>
       </div>
