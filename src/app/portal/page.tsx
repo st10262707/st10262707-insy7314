@@ -152,7 +152,7 @@ export default function PortalPage() {
                 </DropdownMenu>
             </header>
             <main className="p-4 sm:p-6 grid gap-6">
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between pb-2">
                             <CardTitle className="text-sm font-medium">USD Balance</CardTitle>
@@ -181,6 +181,16 @@ export default function PortalPage() {
                         <CardContent>
                             <div className="text-2xl font-bold">$4,500.00</div>
                             <p className="text-xs text-muted-foreground">-0.5% from last month</p>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">ZAR Balance</CardTitle>
+                             <span className="text-sm font-medium">🇿🇦</span>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">R75,000.00</div>
+                            <p className="text-xs text-muted-foreground">+1.2% from last month</p>
                         </CardContent>
                     </Card>
                 </div>
